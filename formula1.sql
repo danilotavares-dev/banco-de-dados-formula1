@@ -47,7 +47,9 @@ alter table participantes add constraint fk_participantes_gp foreign key (sigla_
 alter table participantes add constraint fk_participantes_num_piloto foreign key (num_piloto) references pilotos (num_piloto);
 
 
--- POPULANDO...
+-- QUERIES DO EXERCICIO.
+
+-- 1.Inserir no mínimo 5 pilotos do Brasil, 3 da Itália e 2 da França. / 2.Popular todas as tabelas.
 
 -- paises
 insert into paises (id, nome) values 
@@ -94,7 +96,7 @@ insert into pilotos (num_piloto, nome, id_pais, sigla_equipe) values
 (5, 'Emerson Fittipaldi', 1, 'MCL'),
 (2, 'Rubens Barrichello', 1, 'FER'),
 (3, 'Felipe Massa', 1, 'FER'),
-(22, 'Danilo Tavares Lima', 1, 'RBR'),
+(22, 'Danilo Tavares', 1, 'RBR'),
 
 (27, 'Michele Alboreto', 3, 'FER'),
 (7, 'Riccardo Patrese', 3, 'WIL'),
@@ -143,41 +145,34 @@ insert into participantes (sigla_gp, num_piloto, posicao_largada) values
 ('MIA', 1,  2),
 ('MIA', 12, 3);
 
-
--- CONSULTAS GERAIS
-
-select * from paises;
-select * from equipes;
-select * from pilotos;
-select * from corridas;
-select * from participantes;
-
-
--- QUERIES DO EXERCICIO.
-
--- listar paises que começam com a letra B e terminam com L.
+-- 3.Listar paises que começam com a letra B e terminam com L.
 select nome 
 from paises 
 where lower(nome) like 'b%' and lower(nome) like '%l';
 
--- listar nome dos pilotos de Brasil, França e Itália.
+-- 4.Listar nome dos pilotos de Brasil, França e Itália.
 select p.nome
 from pilotos p
 join paises pa on p.id_pais = pa.id
 where pa.nome in ('Brasil', 'França', 'Italia');
 
--- listar nome dos pilotos.
+-- 5.Listar nome dos pilotos.
 select nome from pilotos;
 
--- listar nome dos GPs e quantidade de voltas.
+-- 6.listar nome dos GPs e quantidade de voltas.
 select c.nome, c.qtd_voltas
 from corridas c;
 
--- inserir 'salario' na tabela pilotos.
+-- 7.Listar o nome dos pilotos e seus países
+select p.nome as piloto, pa.nome as pais
+from pilotos p 
+join paises pa on p.id_pais = pa.id;
+
+-- 8.Inserir 'salário' na tabela pilotos.
 alter table pilotos 
 add column salario decimal(15, 2) unsigned;
 
--- popular o atributo 'salario'.
+-- 9.Popular o atributo 'salário'.
 update pilotos set salario = 50000000.00 where num_piloto = 12;
 update pilotos set salario = 40000000.00 where num_piloto = 1;
 update pilotos set salario = 45000000.00 where num_piloto = 6;
@@ -190,17 +185,25 @@ update pilotos set salario = 38000000.00 where num_piloto = 10;
 update pilotos set salario = 28000000.00 where num_piloto = 5;
 update pilotos set salario = 100000.00 where num_piloto = 22;
 
--- listar nome dos pilotos cujos salarios sejam entre 70 e 100 mil.
+-- 10.Listar nome dos pilotos cujos salários sejam entre 70 e 100 mil.
 select nome 
 from pilotos 
 where salario >= 70000 and salario <= 100000;
 
--- retornar a cada id_pais, a media salarial dos pilotos.
+-- 11.Retornar a cada id_pais, a mádia salarial dos pilotos.
 select id_pais, avg(salario) as media_salario
 from pilotos
 group by id_pais;
 
--- exibir todos os diferentes valores dos salarios contidos na tabela pilotos (em ordem crescente de valor)
+-- 12.Exibir todos os diferentes valores dos salários contidos na tabela pilotos (em ordem crescente de valor)
 select salario 
 from pilotos  
-order by salario asc
+order by salario asc;
+
+
+-- CONSULTAS GERAIS
+select * from paises;
+select * from equipes;
+select * from pilotos;
+select * from corridas;
+select * from participantes;
